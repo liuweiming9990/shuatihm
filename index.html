@@ -219,7 +219,7 @@
             <button class="nav-btn" onclick="hardUpdate()">更新</button>
             <button class="nav-btn active" id="tabPracticeBtn" onclick="switchTab('practice')">刷题</button>
             <button class="nav-btn" id="tabManageBtn" onclick="switchTab('manage')">题库</button>
-            <button class="nav-btn" id="fsBtn" onclick="toggleFullscreen()" style="padding:0 10px;font-size:16px" title="全屏 / 退出全屏">⛶</button>
+            <button class="nav-btn" id="fsBtn" onclick="toggleFullscreen()" style="padding:0 9px;font-size:12px" title="全屏 / 退出全屏">全屏</button>
         </div>
     </div>
     <div class="main" id="mainContent"></div>
@@ -386,12 +386,13 @@
             }
         };
 
-        ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){ document.addEventListener(ev, function(){ var b = document.getElementById('fsBtn'); if (b) b.textContent = (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) ? '⛒' : '⛶'; }); });
+        ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){ document.addEventListener(ev, function(){ var b = document.getElementById('fsBtn'); if (b) b.textContent = (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) ? '退出' : '全屏'; }); });
 
         (function () {
             var fired = false;
-            function attempt() {
+            function attempt(e) {
                 if (fired) return;
+                if (e && e.target && e.target.closest && e.target.closest('#fsBtn')) return;
                 fired = true;
                 ['pointerdown', 'touchstart', 'click'].forEach(function (ev) { document.removeEventListener(ev, attempt, true); });
                 if (!autoFs) return;
